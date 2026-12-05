@@ -113,3 +113,32 @@ def reject_request(db_file, number):
 def all_customers(db_file):
     """Return every customer as a dictionary, ordered by customer ID."""
     return query_all(db_file, "SELECT * FROM customers ORDER BY customer_id")
+
+
+def all_products(db_file):
+    """Return every product as a dictionary, ordered by product ID."""
+    return query_all(db_file, "SELECT * FROM products ORDER BY product_id")
+
+
+def status_report(db_file):
+    """Return how many customers have each order status."""
+    sql = (
+        "SELECT order_status, COUNT(*) AS customers FROM customers "
+        "GROUP BY order_status ORDER BY order_status"
+    )
+    return query_all(db_file, sql)
+
+
+def restock(db_file, product_id, stock):
+    """Set how many of one product are in stock."""
+    change(
+        db_file,
+        "UPDATE products SET stock = ? WHERE product_id = ?",
+        (stock, product_id),
+    )
+
+
+def product_ids(db_file):
+    """Return every product ID, in order, for the restock dropdown."""
+    rows = query_all(db_file, "SELECT product_id FROM products ORDER BY product_id")
+    return [row["product_id"] for row in rows]

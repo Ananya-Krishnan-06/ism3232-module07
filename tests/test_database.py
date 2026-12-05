@@ -84,3 +84,29 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
     assert database.find_customer(db_file, "C100")["address"] == "12 Circe Road"
     assert database.find_request(db_file, 1)["status"] == "rejected"
+
+
+def test_status_report_counts_customers(tmp_path):
+    """The report counts how many customers have each order status."""
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    assert report == [
+        {"order_status": "delivered", "customers": 2},
+        {"order_status": "processing", "customers": 2},
+        {"order_status": "shipped", "customers": 2},
+    ]
+
+
+def test_restock(tmp_path):
+    """Restocking sets the stock of the chosen product."""
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "P203", 30)
+    assert database.find_product(db_file, "P203")["stock"] == 30
+
+
+def test_restock_leaves_other_products_alone(tmp_path):
+    """Restocking one product does not change any other product's stock."""
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "P203", 30)
+    assert database.find_product(db_file, "P200")["stock"] == 15
+    assert database.find_product(db_file, "P201")["stock"] == 8
