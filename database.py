@@ -40,6 +40,17 @@ def create_tables(db_file):
     conn.close()
 
 
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS products")
+    conn.execute("DROP TABLE IF EXISTS customers")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+
 def find_customer(db_file, customer_id):
     """Return one customer as a dictionary, or None if there is no customer with this ID."""
     return query_one(
