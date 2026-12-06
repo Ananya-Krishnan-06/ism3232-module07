@@ -1,7 +1,7 @@
 # ism3232-module07
 # The Hair Fairy Support Agent
 
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Demo video](https://img.youtube.com/vi/SQ_QYCveiic/0.jpg)](https://www.youtube.com/watch?v=SQ_QYCveiic)
 
 ## What it does
 
